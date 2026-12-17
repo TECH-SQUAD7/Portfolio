@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#fff">
+<meta name="description" content="Veora: payment infrastructure for builders. Explore Bitcoin-native payments, invoices and agent spending controls in a no-funds sandbox.">
+<title>Veora — Money moves differently.</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css">
+<script src="/core.js" defer></script><script src="/app.js" defer></script>
+</head>
+<body>
+<header class="header"><a class="brand" href="#home" aria-label="Veora home"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>veora<span class="period">.</span></a><nav class="topnav" aria-label="Main navigation"><a href="#product">Product</a><a href="#developers">Developers</a><a href="#security">Security</a></nav><button class="dark small" data-route="dashboard">Open sandbox <span class="mono">↗</span></button></header>
+<main id="landing">
+<section class="hero" id="home">
+<div class="hero-grid" aria-hidden="true"></div><canvas id="pixels" aria-hidden="true"></canvas>
+<div class="hero-copy"><span class="tiny-label"><i class="dot"></i> Bitcoin-native infrastructure</span><h1>Money moves<br> differently<span class="period">.</span></h1><p>Payment infrastructure for the next generation of businesses and AI agents.</p><div class="actions"><button class="dark" data-route="dashboard">Explore Veora</button><a class="outline button" href="#developers">Read the docs</a></div><p class="micro">Free preview · Test mode only · No wallet credentials required</p></div>
+<div class="hero-coordinate mono">V / 01 &nbsp; &nbsp; NO CUSTODY</div>
+<div class="hero-side mono">BUILT FOR THE INTERNET.</div>
+</section>
+<section class="strip"><span>01 / COLLECT</span><span>02 / INVOICE</span><span>03 / CONTROL</span><span>04 / BUILD</span></section>
+<section class="section" id="product"><div class="section-intro"><span class="eyebrow">THE PRODUCT</span><h2>One flow.<br>From order to receipt.</h2><p>Run a payment from start to finish without touching real money. Explore the future of noncustodial settlement.</p></div>
+<div class="feature-grid">
+<article class="feature"><div class="mini-ui"><div class="mini-top"><span>Checkout</span><span class="pill">Test mode</span></div><div class="amount">24,500 <small>sats</small></div><div class="mini-btn">Pay with test credits</div><div class="mini-line"><span>Order</span><b>VE-0138</b></div></div><h3>Collect payments.</h3><p>Create a portable test checkout for an order or subscription.</p><button class="link" data-route="payments">Create a payment link</button></article>
+<article class="feature"><div class="mini-ui invoice-art"><div class="mini-top"><span>Invoice</span><b>VE-024</b></div><div class="mini-line"><span>Software licence</span><b>15,000 sats</b></div><div class="mini-line"><span>Infrastructure</span><b>5,000 sats</b></div><div class="mini-line total"><span>Total</span><b>20,000 sats</b></div><span class="pill">Ready to share</span></div><h3>Invoice automatically.</h3><p>Every order has a record, and every completed test payment has a receipt.</p><button class="link" data-route="invoices">Try invoices</button></article>
+<article class="feature"><div class="mini-ui policy-art"><div class="mini-top"><span>Agent spending rule</span><span class="pill">Approval</span></div><div class="mini-line"><span>Daily cap</span><b>10,000 sats</b></div><div class="progress"><i></i></div><div class="mini-line"><span>Compute</span><b>Allowed</b></div><div class="mini-line"><span>Unlisted service</span><b>Blocked</b></div></div><h3>Control spending.</h3><p>Test permission boundaries for agent purchases before a real payment rail is connected.</p><button class="link" data-route="spend">Set a spending rule</button></article>
+<article class="feature"><div class="mini-ui code-art"><div class="mini-top"><span>signet.verify()</span><b>Read-only</b></div><pre><code><span class="muted">const</span> tx = await<br>  veora.verify({<br>    txid, address,<br>    amountSats<br>  });</code></pre><div class="mini-line"><span>Network</span><b>Bitcoin Signet</b></div></div><h3>Build on Veora.</h3><p>Use the test checkout format and inspect confirmed Signet transactions.</p><button class="link" data-route="developers">Open developer tools</button></article>
+</div></section>
+<section class="dark-section" id="developers"><div><span class="eyebrow">FOR DEVELOPERS</span><h2>Built to be built on.</h2><p>Start with a small, transparent SDK. Create a test invoice, open a checkout, and verify a transaction independently.</p><button class="light" data-route="developers">Explore the developer toolkit</button></div><div class="terminal"><div class="terminal-top"><span>checkout.js</span><span>● ● ●</span></div><pre><code>import { createCheckoutLink } from './sdk.js';
+
+const url = createCheckoutLink({
+  title: 'Pro plan',
+  amountSats: 5000
+});
+
+console.log(url);
+// Test checkout only</code></pre></div></section>
+<section class="section security" id="security"><div><span class="eyebrow">SECURITY BY DESIGN</span><h2>Control stays<br>with you.</h2><p>Veora's preview never holds or transfers funds. Private keys and recovery phrases must never be entered.</p></div><div class="security-list"><article><span>01</span><div><h3>No custody</h3><p>Only simulated credits and optional public Signet transaction data.</p></div></article><article><span>02</span><div><h3>Explicit approvals</h3><p>Agent spending requires manual approval in the sandbox. Caps and allowlists are enforced by the local ledger.</p></div></article><article><span>03</span><div><h3>Verifiable, not promised</h3><p>Read-only testnet verification distinguishes pending from confirmed transactions and never funds a balance.</p></div></article></div></section>
+<section class="final-cta"><span class="eyebrow">A NEW WAY TO BUILD</span><h2>Start with a single payment.</h2><p>Try the complete preview without an account or deposit.</p><button class="dark" data-route="dashboard">Open Veora</button></section>
+<footer><a class="brand" href="#home">veora.</a><p>Independent test-mode software. No financial services are offered.</p><nav><a href="#terms">Preview terms</a><a href="#privacy">Privacy</a><a href="#security">Security</a></nav><small>© Veora 2026</small></footer>
+</main>
+<div id="workspace" hidden>
+<div class="app-shell">
+<aside><button class="workspace-name" data-route="dashboard"><span class="avatar">V</span><span><b>Veora workspace</b><small>Local preview</small></span></button><nav id="side-nav" aria-label="Workspace navigation">
+<button data-route="dashboard"><span>◫</span> Overview</button><button data-route="payments"><span>↙</span> Payments</button><button data-route="invoices"><span>▤</span> Invoices</button><button data-route="wallet"><span>◈</span> Wallet</button><button data-route="spend"><span>⊡</span> Agent spending</button><button data-route="developers"><span>⌘</span> Developers</button><button data-route="activity"><span>≋</span> Activity</button><button data-route="settings"><span>⚙</span> Settings</button>
+</nav><div class="sidebar-bottom"><span class="pill"><i class="dot"></i> Sandbox mode</span><a href="#home">Back to website</a></div></aside>
+<section class="workspace-main"><div class="app-top"><div><span class="muted">Workspace / </span><span id="crumb">Overview</span></div><span class="pill">No real funds</span></div><div id="app-content" tabindex="-1"></div></section>
+</div></div>
+<main id="checkout" hidden></main>
+<main id="legal" class="legal" hidden></main>
+<dialog id="dialog"><div id="dialog-content"></div></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<noscript>Veora needs JavaScript for the test-mode experience.</noscript>
+</body></html>

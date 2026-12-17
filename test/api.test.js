@@ -1,0 +1,4 @@
+const test=require('node:test'),assert=require('node:assert/strict'),handler=require('../api/verify.js');
+async function request(method,body,headers={'content-type':'application/json'}){const r={headers:{},setHeader(k,v){this.headers[k]=v},status(code){this.code=code;return this},json(data){this.data=data;return this}};await handler({method,headers,body},r);return r;}
+test('method and content type enforcement',async()=>{assert.equal((await request('GET',{})).code,405);assert.equal((await request('POST',{},{})).code,415);});
+test('invalid schema and input are blocked before network access',async()=>{assert.equal((await request('POST',{url:'https://evil.example'})).code,400);assert.equal((await request('POST',{txid:'a'.repeat(64),address:'bc1bad',amountSats:100})).code,400);assert.equal((await request('POST',{}, {'content-type':'application/json','content-length':'9999'})).code,413)});
